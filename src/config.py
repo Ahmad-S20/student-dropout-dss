@@ -33,3 +33,9 @@ COST_FP = 1
 # ---- Evaluation --------------------------------------------------------------
 TEST_SIZE = 0.20   # 20% locked away as the final test set
 CV_FOLDS = 5       # 5-fold stratified cross-validation on the training set
+
+
+# Chart colours (colour-blind-safe palette), used by every plot
+COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+GREY = "#666666"
+

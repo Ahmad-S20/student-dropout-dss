@@ -1,0 +1,35 @@
+"""
+All project settings live here, so every script uses the SAME choices.
+Change a value here once -> every script picks it up.
+This file grows with the project: we add a setting when we discover we need it.
+"""
+from pathlib import Path
+
+# ---- Reproducibility --------------------------------------------------------
+# WHY: random splits, random forests, CV folds all use randomness.
+# Fixing the seed means running the code twice gives the exact same numbers.
+SEED = 42
+
+# ---- Paths -------------------------------------------------------------------
+ROOT = Path(__file__).resolve().parent.parent
+DATA_PATH = ROOT / "data" / "data.csv"
+RESULTS = ROOT / "results"
+MODELS_DIR = ROOT / "models"
+RESULTS.mkdir(exist_ok=True)
+MODELS_DIR.mkdir(exist_ok=True)
+
+# ---- Problem definition ------------------------------------------------------
+# Decision: at the END OF THE 1ST SEMESTER, should an advisor contact this
+# student for early support?  Positive class (1) = student will drop out.
+TARGET = "Target"
+POSITIVE_LABEL = "Dropout"
+
+# ---- Cost of errors (used to choose the decision threshold) -----------------
+# FN = we miss a student who then drops out  -> very costly (student lost)
+# FP = advisor meets a student who was fine  -> cheap (one extra meeting)
+COST_FN = 5
+COST_FP = 1
+
+# ---- Evaluation --------------------------------------------------------------
+TEST_SIZE = 0.20   # 20% locked away as the final test set
+CV_FOLDS = 5       # 5-fold stratified cross-validation on the training set

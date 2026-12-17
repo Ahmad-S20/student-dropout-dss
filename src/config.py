@@ -39,3 +39,6 @@ CV_FOLDS = 5       # 5-fold stratified cross-validation on the training set
 COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 GREY = "#666666"
 
+# "Enrolled" students have no final outcome yet (we don't know if they will
+# graduate or drop out), so we remove them instead of guessing a label.
+DROP_LABELS = ["Enrolled"]

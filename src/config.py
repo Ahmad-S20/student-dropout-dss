@@ -42,3 +42,8 @@ GREY = "#666666"
 # "Enrolled" students have no final outcome yet (we don't know if they will
 # graduate or drop out), so we remove them instead of guessing a label.
 DROP_LABELS = ["Enrolled"]
+
+
+# Leakage: 2nd-semester columns do not exist yet at decision time
+# (end of 1st semester), so using them would be cheating.
+LEAKAGE_PATTERNS = ["2nd sem"]

@@ -2,7 +2,8 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-from src.config import DATA_PATH, TARGET, POSITIVE_LABEL, DROP_LABELS, SEED, TEST_SIZE
+from src.config import (DATA_PATH, TARGET, POSITIVE_LABEL, DROP_LABELS,
+                        LEAKAGE_PATTERNS, SEED, TEST_SIZE)
 
 
 def load_raw(path=DATA_PATH):
@@ -17,11 +18,15 @@ def load_raw(path=DATA_PATH):
     df.columns = df.columns.str.strip()  # clean the column names
     return df
 
+def leakage_columns(columns):
+    """Columns that contain future information (e.g. '2nd sem')."""
+    return [c for c in columns if any(p in c for p in LEAKAGE_PATTERNS)]
+
 def prepare(df):
     """Raw table -> (X, y) for our binary decision."""
     df = df[~df[TARGET].isin(DROP_LABELS)].copy()
     y = (df[TARGET] == POSITIVE_LABEL).astype(int)
-    X = df.drop(columns=[TARGET])
+    X = df.drop(columns=[TARGET] + leakage_columns(df.columns))
     return X, y
 
 

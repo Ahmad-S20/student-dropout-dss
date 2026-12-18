@@ -3,7 +3,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 from src.config import (DATA_PATH, TARGET, POSITIVE_LABEL, DROP_LABELS,
-                        LEAKAGE_PATTERNS, SEED, TEST_SIZE)
+                        LEAKAGE_PATTERNS, CATEGORICAL, SEED, TEST_SIZE)
 
 
 def load_raw(path=DATA_PATH):
@@ -39,3 +39,11 @@ def get_split():
     """
     X, y = prepare(load_raw())
     return train_test_split(X, y, test_size=TEST_SIZE, stratify=y, random_state=SEED)
+
+
+
+def column_groups(X):
+    """Split column names into numeric and categorical lists."""
+    cat = [c for c in CATEGORICAL if c in X.columns]
+    num = [c for c in X.columns if c not in cat]
+    return num, cat

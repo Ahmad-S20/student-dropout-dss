@@ -1,4 +1,12 @@
-"""Small helpers: saving tables and plots with one consistent style."""
+"""Small helpers: experiment log, saving tables, plot style."""
+import csv
+import json
+import warnings
+from datetime import datetime
+
+# Newer scikit-learn prints a FutureWarning about SVC(probability=True); harmless here.
+warnings.filterwarnings("ignore", category=FutureWarning)
+
 import matplotlib
 matplotlib.use("Agg")  # save plots to files, no window needed
 import matplotlib.pyplot as plt
@@ -11,6 +19,19 @@ plt.rcParams.update({
     "ytick.color": "#666666", "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.6,
     "axes.titleweight": "bold", "font.size": 10, "lines.linewidth": 2,
 })
+
+
+def log_experiment(experiment, setting, metrics: dict, note=""):
+    """Append one line to results/experiment_log.csv (every run is recorded,
+    including the bad ones -> the brief asks for unsuccessful trials too)."""
+    path = RESULTS / "experiment_log.csv"
+    new = not path.exists()
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(["time", "experiment", "setting", "metrics", "note"])
+        w.writerow([datetime.now().strftime("%Y-%m-%d %H:%M"), experiment, setting,
+                    json.dumps({k: round(float(v), 4) for k, v in metrics.items()}), note])
 
 
 def save_table(df, name):

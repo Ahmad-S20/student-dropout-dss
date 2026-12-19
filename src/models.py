@@ -60,5 +60,18 @@ def get_models():
         "SVM": SVC(probability=True, random_state=SEED),
     }
 
+
+# Hyper-parameter grids for GridSearchCV ("model__" = the step name in the pipeline)
+PARAM_GRIDS = {
+    "KNN": {"model__n_neighbors": [3, 5, 9, 15, 21, 31, 51], "model__weights": ["uniform", "distance"]},
+    "Naive Bayes": {"model__var_smoothing": [1e-9, 1e-7, 1e-5, 1e-3, 1e-1]},
+    "Decision Tree": {"model__max_depth": [2, 3, 4, 5, 6, 8, 10, None],
+                      "model__min_samples_leaf": [1, 10, 30]},
+    "Random Forest": {"model__max_depth": [4, 8, 12, None], "model__min_samples_leaf": [1, 5],
+                      "model__max_features": ["sqrt", 0.5]},
+    "Logistic Regression": {"model__C": [0.001, 0.01, 0.1, 1, 10]},
+    "SVM": {"model__C": [0.1, 1, 10], "model__gamma": ["scale", 0.01, 0.1]},
+}
+
 # Models whose predictions depend on distances -> sensitive to scaling
 DISTANCE_MODELS = ["KNN", "SVM"]

@@ -59,3 +59,6 @@ def get_models():
         "Logistic Regression": LogisticRegression(max_iter=3000),
         "SVM": SVC(probability=True, random_state=SEED),
     }
+
+# Models whose predictions depend on distances -> sensitive to scaling
+DISTANCE_MODELS = ["KNN", "SVM"]

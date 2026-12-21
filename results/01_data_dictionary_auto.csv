@@ -1,0 +1,31 @@
+feature,type,n_unique,min,max
+Marital status,categorical (code),6,1.0,6.0
+Application mode,categorical (code),18,1.0,57.0
+Application order,numeric,7,0.0,6.0
+Course,categorical (code),17,33.0,9991.0
+Daytime/evening attendance,binary,2,0.0,1.0
+Previous qualification,categorical (code),17,1.0,43.0
+Previous qualification (grade),numeric,101,95.0,190.0
+Nacionality,categorical (code),19,1.0,109.0
+Mother's qualification,categorical (code),29,1.0,44.0
+Father's qualification,categorical (code),34,1.0,44.0
+Mother's occupation,categorical (code),29,0.0,194.0
+Father's occupation,categorical (code),42,0.0,195.0
+Admission grade,numeric,602,95.0,190.0
+Displaced,binary,2,0.0,1.0
+Educational special needs,binary,2,0.0,1.0
+Debtor,binary,2,0.0,1.0
+Tuition fees up to date,binary,2,0.0,1.0
+Gender,binary,2,0.0,1.0
+Scholarship holder,binary,2,0.0,1.0
+Age at enrollment,numeric,46,17.0,70.0
+International,binary,2,0.0,1.0
+Curricular units 1st sem (credited),numeric,21,0.0,20.0
+Curricular units 1st sem (enrolled),numeric,23,0.0,26.0
+Curricular units 1st sem (evaluations),numeric,35,0.0,45.0
+Curricular units 1st sem (approved),numeric,23,0.0,26.0
+Curricular units 1st sem (grade),numeric,752,0.0,18.875
+Curricular units 1st sem (without evaluations),numeric,11,0.0,12.0
+Unemployment rate,numeric,10,7.6,16.2
+Inflation rate,numeric,9,-0.8,3.7
+GDP,numeric,10,-4.06,3.51

@@ -1,0 +1,15 @@
+params,mean_train_score,mean_test_score
+"{'model__n_neighbors': 3, 'model__weights': 'uniform'}",0.9652377004267179,0.8454273380350381
+"{'model__n_neighbors': 3, 'model__weights': 'distance'}",1.0,0.8492720641700627
+"{'model__n_neighbors': 5, 'model__weights': 'uniform'}",0.9502909535634414,0.8660681951880959
+"{'model__n_neighbors': 5, 'model__weights': 'distance'}",1.0,0.8697953662726823
+"{'model__n_neighbors': 9, 'model__weights': 'uniform'}",0.9376772113530402,0.8830575208519778
+"{'model__n_neighbors': 9, 'model__weights': 'distance'}",1.0,0.8854221601289354
+"{'model__n_neighbors': 15, 'model__weights': 'uniform'}",0.9260691222472307,0.8897374180837458
+"{'model__n_neighbors': 15, 'model__weights': 'distance'}",1.0,0.8920917211788563
+"{'model__n_neighbors': 21, 'model__weights': 'uniform'}",0.920672061996421,0.8916533417719386
+"{'model__n_neighbors': 21, 'model__weights': 'distance'}",1.0,0.8935215069118548
+"{'model__n_neighbors': 31, 'model__weights': 'uniform'}",0.9149984430672881,0.8955292508621205
+"{'model__n_neighbors': 31, 'model__weights': 'distance'}",1.0,0.897198044194306
+"{'model__n_neighbors': 51, 'model__weights': 'uniform'}",0.906599673350685,0.8936348056254729
+"{'model__n_neighbors': 51, 'model__weights': 'distance'}",1.0,0.895436137278522

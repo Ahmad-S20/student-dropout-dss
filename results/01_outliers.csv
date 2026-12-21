@@ -1,0 +1,10 @@
+feature,min,median,max,outliers_IQR
+Previous qualification (grade),95.0,133.1,190.0,146
+Admission grade,95.0,126.5,190.0,71
+Age at enrollment,17.0,20.0,70.0,389
+Curricular units 1st sem (credited),0.0,0.0,20.0,480
+Curricular units 1st sem (enrolled),0.0,6.0,26.0,366
+Curricular units 1st sem (evaluations),0.0,8.0,45.0,136
+Curricular units 1st sem (approved),0.0,5.0,26.0,165
+Curricular units 1st sem (grade),0.0,12.34142857142857,18.875,652
+Curricular units 1st sem (without evaluations),0.0,0.0,12.0,224

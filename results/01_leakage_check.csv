@@ -1,0 +1,13 @@
+feature,single_feature_AUC,status
+Curricular units 2nd sem (approved),0.8919669677083927,REMOVED (2nd sem = future info)
+Curricular units 1st sem (approved),0.8583212620369169,kept
+Curricular units 2nd sem (grade),0.8454231601321317,REMOVED (2nd sem = future info)
+Curricular units 1st sem (grade),0.8088244335994806,kept
+Age at enrollment,0.6840180070717037,kept
+Tuition fees up to date,0.6542381958012595,kept
+Curricular units 2nd sem (enrolled),0.6418612808136632,REMOVED (2nd sem = future info)
+Scholarship holder,0.6418496528659386,kept
+Curricular units 1st sem (enrolled),0.6358872235614715,kept
+Application mode,0.6351212125942461,kept
+Gender,0.622619257346872,kept
+Debtor,0.5869208206846216,kept

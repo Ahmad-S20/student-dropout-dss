@@ -1,0 +1,9 @@
+{
+  "model": "Logistic Regression",
+  "params": {
+    "C": 1
+  },
+  "threshold": 0.19,
+  "cost_fn": 5,
+  "cost_fp": 1
+}

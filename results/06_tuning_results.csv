@@ -1,0 +1,7 @@
+model,best_params,train_roc_auc,cv_roc_auc,gap (train-cv),combinations_tried
+Logistic Regression,"{""C"": 1}",0.948435351005864,0.9322276210780969,0.01620772992776709,5
+SVM,"{""C"": 1, ""gamma"": 0.01}",0.9448756622425826,0.9301629245951561,0.014712737647426422,9
+Random Forest,"{""max_depth"": 12, ""max_features"": 0.5, ""min_samples_leaf"": 1}",0.9980510749207336,0.9295267358309154,0.06852433908981825,16
+Decision Tree,"{""max_depth"": 8, ""min_samples_leaf"": 30}",0.9362116852250345,0.9016213363826665,0.034590348842368,24
+KNN,"{""n_neighbors"": 31, ""weights"": ""distance""}",1.0,0.897198044194306,0.10280195580569396,14
+Naive Bayes,"{""var_smoothing"": 0.1}",0.8810146252594435,0.8728045006646546,0.00821012459478887,5

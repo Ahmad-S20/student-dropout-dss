@@ -55,3 +55,6 @@ data/data.csv       the dataset
 results/            all tables (.csv/.md) and plots (.png)
 report/             technical report
 ```
+
+## AI assistance disclosure
+An AI assistant (Claude) was used to help structure the code, explain concepts and draft parts of the report. Both students reviewed, ran and verified every script and result, and take full responsibility for the submitted work.

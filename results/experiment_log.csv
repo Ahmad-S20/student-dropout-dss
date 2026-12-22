@@ -64,3 +64,101 @@ time,experiment,setting,metrics,note
 2026-12-20 19:45,08 exp5 robustness,sub-population evening attendance (n=76),"{""f1"": 0.8636, ""recall"": 0.9744}",
 2026-12-20 19:45,08 exp5 robustness,sub-population scholarship holders (n=174),"{""f1"": 0.6957, ""recall"": 0.9231}",
 2026-12-20 19:45,08 exp5 robustness,shift 1st sem grade - 2,"{""f1"": 0.7889, ""recall"": 0.9472}",
+2026-12-22 12:36,02 default models,Baseline (majority),"{""accuracy"": 0.6085, ""precision"": 0.0, ""recall"": 0.0, ""f1"": 0.0, ""roc_auc"": 0.5}",
+2026-12-22 12:36,02 default models,KNN,"{""accuracy"": 0.8306, ""precision"": 0.9293, ""recall"": 0.6139, ""f1"": 0.7393, ""roc_auc"": 0.8897}",
+2026-12-22 12:36,02 default models,Naive Bayes,"{""accuracy"": 0.7796, ""precision"": 0.7385, ""recall"": 0.6772, ""f1"": 0.706, ""roc_auc"": 0.8425}",
+2026-12-22 12:36,02 default models,Decision Tree,"{""accuracy"": 0.8664, ""precision"": 0.8873, ""recall"": 0.7546, ""f1"": 0.8155, ""roc_auc"": 0.8957}",
+2026-12-22 12:36,02 default models,Random Forest,"{""accuracy"": 0.8815, ""precision"": 0.9051, ""recall"": 0.7793, ""f1"": 0.8373, ""roc_auc"": 0.9293}",
+2026-12-22 12:36,02 default models,Logistic Regression,"{""accuracy"": 0.887, ""precision"": 0.8916, ""recall"": 0.81, ""f1"": 0.8488, ""roc_auc"": 0.9322}",
+2026-12-22 12:36,02 default models,SVM,"{""accuracy"": 0.8777, ""precision"": 0.9176, ""recall"": 0.7555, ""f1"": 0.8285, ""roc_auc"": 0.9301}",
+2026-12-22 12:36,06 exp3 tuning,KNN,"{""cv_roc_auc"": 0.8972}","{""n_neighbors"": 31, ""weights"": ""distance""}"
+2026-12-22 12:36,06 exp3 tuning,Naive Bayes,"{""cv_roc_auc"": 0.8728}","{""var_smoothing"": 0.1}"
+2026-12-22 12:36,06 exp3 tuning,Decision Tree,"{""cv_roc_auc"": 0.9016}","{""max_depth"": 8, ""min_samples_leaf"": 30}"
+2026-12-22 12:37,06 exp3 tuning,Random Forest,"{""cv_roc_auc"": 0.9295}","{""max_depth"": 12, ""max_features"": 0.5, ""min_samples_leaf"": 1}"
+2026-12-22 12:37,06 exp3 tuning,Logistic Regression,"{""cv_roc_auc"": 0.9322}","{""C"": 1}"
+2026-12-22 12:37,06 exp3 tuning,SVM,"{""cv_roc_auc"": 0.9302}","{""C"": 1, ""gamma"": 0.01}"
+2026-12-22 12:43,06 exp3 tuning,KNN,"{""cv_roc_auc"": 0.8972}","{""n_neighbors"": 31, ""weights"": ""distance""}"
+2026-12-22 12:43,06 exp3 tuning,Naive Bayes,"{""cv_roc_auc"": 0.8728}","{""var_smoothing"": 0.1}"
+2026-12-22 12:43,06 exp3 tuning,Decision Tree,"{""cv_roc_auc"": 0.9016}","{""max_depth"": 8, ""min_samples_leaf"": 30}"
+2026-12-22 12:43,06 exp3 tuning,Random Forest,"{""cv_roc_auc"": 0.9295}","{""max_depth"": 12, ""max_features"": 0.5, ""min_samples_leaf"": 1}"
+2026-12-22 12:43,06 exp3 tuning,Logistic Regression,"{""cv_roc_auc"": 0.9322}","{""C"": 1}"
+2026-12-22 12:44,06 exp3 tuning,SVM,"{""cv_roc_auc"": 0.9302}","{""C"": 1, ""gamma"": 0.01}"
+2026-12-22 12:45,06 exp3 tuning,KNN,"{""cv_roc_auc"": 0.8972}","{""n_neighbors"": 31, ""weights"": ""distance""}"
+2026-12-22 12:45,06 exp3 tuning,Naive Bayes,"{""cv_roc_auc"": 0.8728}","{""var_smoothing"": 0.1}"
+2026-12-22 12:45,06 exp3 tuning,Decision Tree,"{""cv_roc_auc"": 0.9016}","{""max_depth"": 8, ""min_samples_leaf"": 30}"
+2026-12-22 12:45,06 exp3 tuning,Random Forest,"{""cv_roc_auc"": 0.9295}","{""max_depth"": 12, ""max_features"": 0.5, ""min_samples_leaf"": 1}"
+2026-12-22 12:45,06 exp3 tuning,Logistic Regression,"{""cv_roc_auc"": 0.9322}","{""C"": 1}"
+2026-12-22 12:45,06 exp3 tuning,SVM,"{""cv_roc_auc"": 0.9302}","{""C"": 1, ""gamma"": 0.01}"
+2026-12-22 12:50,08 FINAL TEST,Logistic Regression t=0.19,"{""accuracy"": 0.8168, ""precision"": 0.6982, ""recall"": 0.9366, ""f1"": 0.8, ""roc_auc"": 0.9504, ""TP"": 266.0, ""FP"": 115.0, ""FN"": 18.0, ""TN"": 327.0, ""cost"": 205.0}",
+2026-12-22 12:50,08 exp5 robustness,missing values 10% of cells,"{""f1"": 0.7729, ""recall"": 0.9225}",
+2026-12-22 12:50,08 exp5 robustness,missing values 20% of cells,"{""f1"": 0.7326, ""recall"": 0.8873}",
+2026-12-22 12:50,08 exp5 robustness,missing values 40% of cells,"{""f1"": 0.7043, ""recall"": 0.8556}",
+2026-12-22 12:50,08 exp5 robustness,gaussian noise 0.1 x std,"{""f1"": 0.7881, ""recall"": 0.9366}",
+2026-12-22 12:50,08 exp5 robustness,gaussian noise 0.3 x std,"{""f1"": 0.7654, ""recall"": 0.919}",
+2026-12-22 12:50,08 exp5 robustness,gaussian noise 0.5 x std,"{""f1"": 0.7161, ""recall"": 0.8838}",
+2026-12-22 12:50,08 exp5 robustness,gaussian noise 1.0 x std,"{""f1"": 0.6876, ""recall"": 0.8486}",
+2026-12-22 12:50,08 exp5 robustness,sub-population age <= 20 (n=422),"{""f1"": 0.7034, ""recall"": 0.9027}",
+2026-12-22 12:50,08 exp5 robustness,sub-population age > 25 (mature students) (n=174),"{""f1"": 0.915, ""recall"": 0.9741}",
+2026-12-22 12:50,08 exp5 robustness,sub-population evening attendance (n=76),"{""f1"": 0.8636, ""recall"": 0.9744}",
+2026-12-22 12:50,08 exp5 robustness,sub-population scholarship holders (n=174),"{""f1"": 0.6957, ""recall"": 0.9231}",
+2026-12-22 12:50,08 exp5 robustness,shift 1st sem grade - 2,"{""f1"": 0.7889, ""recall"": 0.9472}",
+2026-12-22 13:16,07 exp4 threshold,Logistic Regression,"{""threshold"": 0.19, ""cost_at_0.5"": 1192.0, ""cost_at_best"": 914.0}",
+2026-12-22 13:16,08 FINAL TEST,Logistic Regression t=0.19,"{""accuracy"": 0.8168, ""precision"": 0.6982, ""recall"": 0.9366, ""f1"": 0.8, ""roc_auc"": 0.9504, ""TP"": 266.0, ""FP"": 115.0, ""FN"": 18.0, ""TN"": 327.0, ""cost"": 205.0}",
+2026-12-22 13:16,08 exp5 robustness,missing values 10% of cells,"{""f1"": 0.7729, ""recall"": 0.9225}",
+2026-12-22 13:16,08 exp5 robustness,missing values 20% of cells,"{""f1"": 0.7326, ""recall"": 0.8873}",
+2026-12-22 13:16,08 exp5 robustness,missing values 40% of cells,"{""f1"": 0.7043, ""recall"": 0.8556}",
+2026-12-22 13:16,08 exp5 robustness,gaussian noise 0.1 x std,"{""f1"": 0.7881, ""recall"": 0.9366}",
+2026-12-22 13:16,08 exp5 robustness,gaussian noise 0.3 x std,"{""f1"": 0.7654, ""recall"": 0.919}",
+2026-12-22 13:16,08 exp5 robustness,gaussian noise 0.5 x std,"{""f1"": 0.7161, ""recall"": 0.8838}",
+2026-12-22 13:16,08 exp5 robustness,gaussian noise 1.0 x std,"{""f1"": 0.6876, ""recall"": 0.8486}",
+2026-12-22 13:16,08 exp5 robustness,sub-population age <= 20 (n=422),"{""f1"": 0.7034, ""recall"": 0.9027}",
+2026-12-22 13:16,08 exp5 robustness,sub-population age > 25 (mature students) (n=174),"{""f1"": 0.915, ""recall"": 0.9741}",
+2026-12-22 13:16,08 exp5 robustness,sub-population evening attendance (n=76),"{""f1"": 0.8636, ""recall"": 0.9744}",
+2026-12-22 13:16,08 exp5 robustness,sub-population scholarship holders (n=174),"{""f1"": 0.6957, ""recall"": 0.9231}",
+2026-12-22 13:16,08 exp5 robustness,shift 1st sem grade - 2,"{""f1"": 0.7889, ""recall"": 0.9472}",
+2026-12-22 13:33,02 default models,Baseline (majority),"{""accuracy"": 0.6085, ""precision"": 0.0, ""recall"": 0.0, ""f1"": 0.0, ""roc_auc"": 0.5}",
+2026-12-22 13:33,02 default models,KNN,"{""accuracy"": 0.8306, ""precision"": 0.9293, ""recall"": 0.6139, ""f1"": 0.7393, ""roc_auc"": 0.8897}",
+2026-12-22 13:33,02 default models,Naive Bayes,"{""accuracy"": 0.7796, ""precision"": 0.7385, ""recall"": 0.6772, ""f1"": 0.706, ""roc_auc"": 0.8425}",
+2026-12-22 13:34,02 default models,Decision Tree,"{""accuracy"": 0.8664, ""precision"": 0.8873, ""recall"": 0.7546, ""f1"": 0.8155, ""roc_auc"": 0.8957}",
+2026-12-22 13:34,02 default models,Random Forest,"{""accuracy"": 0.8815, ""precision"": 0.9051, ""recall"": 0.7793, ""f1"": 0.8373, ""roc_auc"": 0.9293}",
+2026-12-22 13:34,02 default models,Logistic Regression,"{""accuracy"": 0.887, ""precision"": 0.8916, ""recall"": 0.81, ""f1"": 0.8488, ""roc_auc"": 0.9322}",
+2026-12-22 13:34,02 default models,SVM,"{""accuracy"": 0.8777, ""precision"": 0.9176, ""recall"": 0.7555, ""f1"": 0.8285, ""roc_auc"": 0.9301}",
+2026-12-22 13:34,03 KNN scratch vs sklearn,K=15,"{""agreement"": 1.0, ""max_score_diff"": 0.0, ""auc_scratch"": 0.8799, ""auc_sklearn"": 0.8799}",
+2026-12-22 13:34,04 exp1 scaling,KNN raw,"{""roc_auc"": 0.838, ""f1"": 0.6901, ""recall"": 0.5866}",
+2026-12-22 13:34,04 exp1 scaling,KNN scaled,"{""roc_auc"": 0.8897, ""f1"": 0.7393, ""recall"": 0.6139}",
+2026-12-22 13:34,04 exp1 scaling,SVM raw,"{""roc_auc"": 0.8772, ""f1"": 0.5691, ""recall"": 0.4195}",
+2026-12-22 13:34,04 exp1 scaling,SVM scaled,"{""roc_auc"": 0.9301, ""f1"": 0.8285, ""recall"": 0.7555}",
+2026-12-22 13:34,04 exp1 scaling,Logistic Regression (control) raw,"{""roc_auc"": 0.9325, ""f1"": 0.8466, ""recall"": 0.8083}",
+2026-12-22 13:34,04 exp1 scaling,Logistic Regression (control) scaled,"{""roc_auc"": 0.9322, ""f1"": 0.8488, ""recall"": 0.81}",
+2026-12-22 13:34,05 exp2 features,Logistic Regression | all (99),"{""roc_auc"": 0.9322, ""f1"": 0.8488}",
+2026-12-22 13:34,05 exp2 features,Logistic Regression | SelectKBest k=10,"{""roc_auc"": 0.9199, ""f1"": 0.8287}",
+2026-12-22 13:34,05 exp2 features,Logistic Regression | SelectKBest k=20,"{""roc_auc"": 0.9259, ""f1"": 0.8356}",
+2026-12-22 13:34,05 exp2 features,Logistic Regression | PCA 95% variance,"{""roc_auc"": 0.9284, ""f1"": 0.8339}",
+2026-12-22 13:34,05 exp2 features,KNN | all (99),"{""roc_auc"": 0.8897, ""f1"": 0.7393}",
+2026-12-22 13:34,05 exp2 features,KNN | SelectKBest k=10,"{""roc_auc"": 0.9066, ""f1"": 0.8046}",
+2026-12-22 13:34,05 exp2 features,KNN | SelectKBest k=20,"{""roc_auc"": 0.8961, ""f1"": 0.7895}",
+2026-12-22 13:34,05 exp2 features,KNN | PCA 95% variance,"{""roc_auc"": 0.887, ""f1"": 0.7442}",
+2026-12-22 13:34,05 exp2 features,Random Forest | all (99),"{""roc_auc"": 0.9293, ""f1"": 0.8373}",
+2026-12-22 13:34,05 exp2 features,Random Forest | SelectKBest k=10,"{""roc_auc"": 0.9148, ""f1"": 0.831}",
+2026-12-22 13:35,05 exp2 features,Random Forest | SelectKBest k=20,"{""roc_auc"": 0.9203, ""f1"": 0.834}",
+2026-12-22 13:35,05 exp2 features,Random Forest | PCA 95% variance,"{""roc_auc"": 0.9083, ""f1"": 0.8119}",
+2026-12-22 13:35,06 exp3 tuning,KNN,"{""cv_roc_auc"": 0.8972}","{""n_neighbors"": 31, ""weights"": ""distance""}"
+2026-12-22 13:35,06 exp3 tuning,Naive Bayes,"{""cv_roc_auc"": 0.8728}","{""var_smoothing"": 0.1}"
+2026-12-22 13:35,06 exp3 tuning,Decision Tree,"{""cv_roc_auc"": 0.9016}","{""max_depth"": 8, ""min_samples_leaf"": 30}"
+2026-12-22 13:35,06 exp3 tuning,Random Forest,"{""cv_roc_auc"": 0.9295}","{""max_depth"": 12, ""max_features"": 0.5, ""min_samples_leaf"": 1}"
+2026-12-22 13:35,06 exp3 tuning,Logistic Regression,"{""cv_roc_auc"": 0.9322}","{""C"": 1}"
+2026-12-22 13:36,06 exp3 tuning,SVM,"{""cv_roc_auc"": 0.9302}","{""C"": 1, ""gamma"": 0.01}"
+2026-12-22 13:36,07 exp4 threshold,Logistic Regression,"{""threshold"": 0.19, ""cost_at_0.5"": 1192.0, ""cost_at_best"": 914.0}",
+2026-12-22 13:36,08 FINAL TEST,Logistic Regression t=0.19,"{""accuracy"": 0.8168, ""precision"": 0.6982, ""recall"": 0.9366, ""f1"": 0.8, ""roc_auc"": 0.9504, ""TP"": 266.0, ""FP"": 115.0, ""FN"": 18.0, ""TN"": 327.0, ""cost"": 205.0}",
+2026-12-22 13:36,08 exp5 robustness,missing values 10% of cells,"{""f1"": 0.7729, ""recall"": 0.9225}",
+2026-12-22 13:36,08 exp5 robustness,missing values 20% of cells,"{""f1"": 0.7326, ""recall"": 0.8873}",
+2026-12-22 13:36,08 exp5 robustness,missing values 40% of cells,"{""f1"": 0.7043, ""recall"": 0.8556}",
+2026-12-22 13:36,08 exp5 robustness,gaussian noise 0.1 x std,"{""f1"": 0.7881, ""recall"": 0.9366}",
+2026-12-22 13:36,08 exp5 robustness,gaussian noise 0.3 x std,"{""f1"": 0.7654, ""recall"": 0.919}",
+2026-12-22 13:36,08 exp5 robustness,gaussian noise 0.5 x std,"{""f1"": 0.7161, ""recall"": 0.8838}",
+2026-12-22 13:36,08 exp5 robustness,gaussian noise 1.0 x std,"{""f1"": 0.6876, ""recall"": 0.8486}",
+2026-12-22 13:36,08 exp5 robustness,sub-population age <= 20 (n=422),"{""f1"": 0.7034, ""recall"": 0.9027}",
+2026-12-22 13:36,08 exp5 robustness,sub-population age > 25 (mature students) (n=174),"{""f1"": 0.915, ""recall"": 0.9741}",
+2026-12-22 13:36,08 exp5 robustness,sub-population evening attendance (n=76),"{""f1"": 0.8636, ""recall"": 0.9744}",
+2026-12-22 13:36,08 exp5 robustness,sub-population scholarship holders (n=174),"{""f1"": 0.6957, ""recall"": 0.9231}",
+2026-12-22 13:36,08 exp5 robustness,shift 1st sem grade - 2,"{""f1"": 0.7889, ""recall"": 0.9472}",

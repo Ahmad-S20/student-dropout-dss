@@ -33,6 +33,13 @@ def log_experiment(experiment, setting, metrics: dict, note=""):
         w.writerow([datetime.now().strftime("%Y-%m-%d %H:%M"), experiment, setting,
                     json.dumps({k: round(float(v), 4) for k, v in metrics.items()}), note])
 
+def total_cost(y_true, y_pred):
+    """Cost of a set of decisions: every missed dropout (FN) costs COST_FN,
+    every unnecessary advisor meeting (FP) costs COST_FP."""
+    from sklearn.metrics import confusion_matrix
+    from src.config import COST_FN, COST_FP
+    tn, fp, fn, tp = confusion_matrix(y_true, y_pred, labels=[0, 1]).ravel()
+    return int(fn * COST_FN + fp * COST_FP)
 
 def save_table(df, name):
     """Save as CSV (for code) and Markdown (to paste in the report)."""

@@ -15,7 +15,7 @@ from sklearn.metrics import (precision_score, recall_score, f1_score, roc_auc_sc
 from src.config import SEED, RESULTS, MODELS_DIR, COLORS, COST_FN, COST_FP
 from src.data import get_split, column_groups
 from src.models import get_models, make_pipeline
-from src.utils import save_table, save_fig, log_experiment
+from src.utils import save_table, save_fig, log_experiment, total_cost
 
 X_train, X_test, y_train, y_test = get_split()
 choice = json.loads((RESULTS / "07_final_choice.json").read_text())
@@ -33,7 +33,7 @@ def evaluate(model, X, y, t):
     return {"accuracy": accuracy_score(y, pred), "precision": precision_score(y, pred, zero_division=0),
             "recall": recall_score(y, pred), "f1": f1_score(y, pred),
             "roc_auc": roc_auc_score(y, p) if len(set(y)) > 1 else np.nan,
-            "TP": tp, "FP": fp, "FN": fn, "TN": tn, "cost": fn * COST_FN + fp * COST_FP}
+            "TP": tp, "FP": fp, "FN": fn, "TN": tn, "cost": total_cost(y, pred)}
 
 
 # ---------------- FINAL TEST (the only time the test set is used) -----------------

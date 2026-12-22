@@ -14,7 +14,7 @@ from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from src.config import SEED, CV_FOLDS, COLORS, RESULTS, COST_FN, COST_FP
 from src.data import get_split
 from src.models import get_models, make_pipeline
-from src.utils import save_table, save_fig, log_experiment
+from src.utils import save_table, save_fig, log_experiment, total_cost
 
 X_train, _, y_train, _ = get_split()
 cv = StratifiedKFold(n_splits=CV_FOLDS, shuffle=True, random_state=SEED)
@@ -31,9 +31,7 @@ names = ["Baseline (majority)"] + list(best_params)
 oof = {n: cross_val_predict(tuned(n), X_train, y_train, cv=cv, method="predict_proba")[:, 1] for n in names}
 
 
-def cost(y, pred):
-    tn, fp, fn, tp = confusion_matrix(y, pred, labels=[0, 1]).ravel()
-    return fn * COST_FN + fp * COST_FP
+cost = total_cost   # one shared, tested definition (src/utils.py, tests/test_pipeline.py)
 
 
 rows = []

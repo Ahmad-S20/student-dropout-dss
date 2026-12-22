@@ -28,6 +28,7 @@ for name, grid in PARAM_GRIDS.items():
     rows.append({"model": name, "best_params": json.dumps(best_params[name]),
                  "train_roc_auc": gs.cv_results_["mean_train_score"][i],
                  "cv_roc_auc": gs.best_score_,
+                 "cv_std": gs.cv_results_["std_test_score"][i],
                  "gap (train-cv)": gs.cv_results_["mean_train_score"][i] - gs.best_score_,
                  "combinations_tried": len(gs.cv_results_["params"])})
     log_experiment("06 exp3 tuning", name, {"cv_roc_auc": gs.best_score_}, json.dumps(best_params[name]))

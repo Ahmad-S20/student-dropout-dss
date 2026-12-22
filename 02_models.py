@@ -32,7 +32,8 @@ for name, model in get_models().items():
     row = {"model": name}
     for m in scoring:
         row[m] = s[f"test_{m}"].mean()
-    row["train_roc_auc"] = s["train_roc_auc"].mean()
+    row["roc_auc_std"] = s["test_roc_auc"].std()
+    row["f1_std"] = s["test_f1"].std()
     rows.append(row)
     log_experiment("02 default models", name, {m: row[m] for m in scoring})
 
@@ -42,10 +43,19 @@ save_table(table, "02_model_comparison")
 
 fig, ax = plt.subplots(figsize=(7, 3.5))
 t = table.sort_values("roc_auc")
-ax.barh(t["model"], t["roc_auc"], color=[COLORS[0] if "Baseline" not in m else "#999999" for m in t["model"]], height=0.6)
+ax.barh(t["model"], t["roc_auc"], xerr=t["roc_auc_std"], capsize=3, error_kw={"elinewidth": 1, "ecolor": "#666666"},
+        color=[COLORS[0] if "Baseline" not in m else "#999999" for m in t["model"]], height=0.6)
 for i, v in enumerate(t["roc_auc"]):
     ax.text(v + 0.005, i, f"{v:.3f}", va="center", fontsize=8)
 ax.set_xlim(0.4, 1.0)
 ax.set_xlabel("ROC-AUC (5-fold CV)")
 ax.set_title("Default models vs baseline")
 save_fig(fig, "02_model_comparison")
+
+
+# Are the top models really different? Compare the gap with the fold-to-fold variation.
+top = table[table.model != "Baseline (majority)"].sort_values("roc_auc", ascending=False).head(3)
+gap = top["roc_auc"].iloc[0] - top["roc_auc"].iloc[1]
+print(f"\nTop 3: {', '.join(f'{m} {v:.3f}±{s:.3f}' for m, v, s in zip(top.model, top.roc_auc, top.roc_auc_std))}")
+print(f"Gap between #1 and #2 = {gap:.3f}  vs  fold std ≈ {top['roc_auc_std'].iloc[0]:.3f}"
+      f"  -> {'statistically tied' if gap < top['roc_auc_std'].iloc[0] else 'clear winner'}")

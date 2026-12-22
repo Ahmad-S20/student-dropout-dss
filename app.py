@@ -71,6 +71,7 @@ def widget(col):
         return st.number_input(col, int(lo), int(hi * 2), int(v), step=1, key=key)
     return st.number_input(col, float(lo), float(hi * 2), float(v), key=key)
 
+
 def check_inputs(x):
     """Warn about combinations that are impossible or very unusual for a real student."""
     msgs = []
@@ -87,6 +88,31 @@ def check_inputs(x):
     if gr is not None and gr > 20:
         msgs.append("Grades in this dataset use a 0–20 scale.")
     return msgs
+
+def explain(x):
+    """Which inputs pushed this student's risk up or down, compared with the typical student?
+    For a linear model: contribution = weight x (student value - typical value), after preprocessing.
+    Positive = raises the risk, negative = lowers it (units: log-odds)."""
+    pipe = B["model"]
+    clf = pipe.named_steps["model"]
+    if not hasattr(clf, "coef_"):
+        return None                                  # only linear models can be explained this way
+    prep = pipe.named_steps["prep"]
+    typical = pd.DataFrame([B["defaults"]])[B["features"]]
+    diff = prep.transform(x)[0] - prep.transform(typical)[0]
+    contrib = clf.coef_[0] * diff
+    names = [n.split("__", 1)[1] for n in prep.get_feature_names_out()]
+
+    def original(n):                                 # "Course_9119" -> "Course"
+        for f in B["features"]:
+            if n == f or n.startswith(f + "_"):
+                return f
+        return n
+
+    s = pd.Series(contrib, index=[original(n) for n in names]).groupby(level=0).sum()
+    s = s[s.abs() > 1e-6]
+    return s.reindex(s.abs().sort_values(ascending=False).index).head(5)
+
 
 with st.form("student_form"):
     st.subheader("Most important inputs")
@@ -121,6 +147,16 @@ if submitted:
         st.metric("Risk score", f"{score:.2f}", help="Model score between 0 and 1, NOT a calibrated probability.")
         st.progress(min(max(score, 0.0), 1.0))
         st.caption(f"Flag if score ≥ {B['threshold']:.2f}")
+        
+    reasons = explain(x)
+    if reasons is not None and len(reasons):
+        st.subheader("Why this score?")
+        st.caption("The 5 inputs that changed the risk most, compared with a typical student.")
+        st.dataframe(pd.DataFrame({
+            "Input": reasons.index,
+            "Effect": ["↑ raises risk" if v > 0 else "↓ lowers risk" for v in reasons.values],
+            "Strength": reasons.abs().round(2).values,
+        }), hide_index=True)
 
 with st.expander("Limitations - read before using"):
     m = B["test_metrics"]

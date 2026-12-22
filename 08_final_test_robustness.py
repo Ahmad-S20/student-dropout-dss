@@ -44,6 +44,27 @@ print(f"=== FINAL TEST RESULTS ({len(y_test)} unseen students) ===")
 save_table(pd.DataFrame(res), "08_final_test")
 log_experiment("08 FINAL TEST", f"{name} t={T}", {k: v for k, v in res[0].items() if k != "model"})
 
+
+# ---------------- BOOTSTRAP 95% CONFIDENCE INTERVALS (test set) ------------------
+# Resample the 726 test students with replacement 1,000 times and recompute the metrics.
+rng_b = np.random.default_rng(SEED)
+p_t, yt = final.predict_proba(X_test)[:, 1], y_test.values
+boot = {"recall": [], "precision": [], "f1": [], "roc_auc": []}
+for _ in range(1000):
+    idx = rng_b.integers(0, len(yt), len(yt))
+    yb, pb = yt[idx], p_t[idx]
+    if len(np.unique(yb)) < 2:
+        continue
+    pred_b = (pb >= T).astype(int)
+    boot["recall"].append(recall_score(yb, pred_b))
+    boot["precision"].append(precision_score(yb, pred_b, zero_division=0))
+    boot["f1"].append(f1_score(yb, pred_b))
+    boot["roc_auc"].append(roc_auc_score(yb, pb))
+ci = pd.DataFrame([{"metric": k, "value": res[0][k], "ci_low": np.percentile(v, 2.5), "ci_high": np.percentile(v, 97.5)}
+                   for k, v in boot.items()])
+print("\n95% bootstrap confidence intervals (1,000 resamples of the test set):")
+save_table(ci, "08_bootstrap_ci")
+
 # Calibration: are the scores real probabilities?
 p_test = final.predict_proba(X_test)[:, 1]
 frac_pos, mean_pred = calibration_curve(y_test, p_test, n_bins=8, strategy="quantile")

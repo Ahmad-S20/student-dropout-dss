@@ -71,6 +71,22 @@ def widget(col):
         return st.number_input(col, int(lo), int(hi * 2), int(v), step=1, key=key)
     return st.number_input(col, float(lo), float(hi * 2), float(v), key=key)
 
+def check_inputs(x):
+    """Warn about combinations that are impossible or very unusual for a real student."""
+    msgs = []
+    ap = x.get("Curricular units 1st sem (approved)")
+    en = x.get("Curricular units 1st sem (enrolled)")
+    gr = x.get("Curricular units 1st sem (grade)")
+    if ap is not None and en is not None and ap > en:
+        msgs.append(f"Approved units ({ap}) are more than enrolled units ({en}).")
+    if ap is not None and gr is not None:
+        if ap == 0 and gr > 0:
+            msgs.append("The grade is above 0, but no unit was approved.")
+        if ap > 0 and gr == 0:
+            msgs.append("Units were approved, but the grade is 0.")
+    if gr is not None and gr > 20:
+        msgs.append("Grades in this dataset use a 0–20 scale.")
+    return msgs
 
 with st.form("student_form"):
     st.subheader("Most important inputs")
@@ -87,6 +103,8 @@ with st.form("student_form"):
     submitted = st.form_submit_button("Predict")
 
 if submitted:
+    for msg in check_inputs(inputs):
+        st.warning(f"Please double-check: {msg}")
     x = pd.DataFrame([inputs])[B["features"]]
     score = float(B["model"].predict_proba(x)[0, 1])
     at_risk = score >= B["threshold"]
